@@ -1,0 +1,266 @@
+{
+  "official": "Diyanet İşleri Başkanlığı",
+  "checked_at": "2026-12-08",
+  "minutes": {
+    "fajr": 0,
+    "sunrise": 1,
+    "dhuhr": -1,
+    "asr": 0,
+    "maghrib": 2,
+    "isha": -6
+  },
+  "night": {
+    "fajr": 0.231,
+    "isha": 0.196
+  },
+  "maghrib_by_month": [
+    0,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+  ],
+  "places": [
+    {
+      "name": "Wien",
+      "id": "11618",
+      "from": "2026-01-01",
+      "to": "2027-01-07",
+      "days": 372,
+      "app_minus_official": {
+        "fajr": {
+          "min": -16,
+          "max": 0,
+          "mean_abs": 3.5
+        },
+        "sunrise": {
+          "min": -1,
+          "max": 1,
+          "mean_abs": 0.2
+        },
+        "dhuhr": {
+          "min": -1,
+          "max": 1,
+          "mean_abs": 0.1
+        },
+        "asr": {
+          "min": -1,
+          "max": 3,
+          "mean_abs": 1.2
+        },
+        "maghrib": {
+          "min": 1,
+          "max": 3,
+          "mean_abs": 1.8
+        },
+        "isha": {
+          "min": -3,
+          "max": 13,
+          "mean_abs": 2.9
+        }
+      }
+    },
+    {
+      "name": "Graz",
+      "id": "11600",
+      "from": "2026-01-01",
+      "to": "2027-01-07",
+      "days": 372,
+      "app_minus_official": {
+        "fajr": {
+          "min": -6,
+          "max": 5,
+          "mean_abs": 1.6
+        },
+        "sunrise": {
+          "min": -1,
+          "max": 1,
+          "mean_abs": 0.2
+        },
+        "dhuhr": {
+          "min": -1,
+          "max": 1,
+          "mean_abs": 0.1
+        },
+        "asr": {
+          "min": -1,
+          "max": 3,
+          "mean_abs": 1.1
+        },
+        "maghrib": {
+          "min": 1,
+          "max": 3,
+          "mean_abs": 1.8
+        },
+        "isha": {
+          "min": -7,
+          "max": 5,
+          "mean_abs": 1.9
+        }
+      }
+    },
+    {
+      "name": "Linz",
+      "id": "11615",
+      "from": "2026-01-01",
+      "to": "2027-01-07",
+      "days": 372,
+      "app_minus_official": {
+        "fajr": {
+          "min": -17,
+          "max": 0,
+          "mean_abs": 3.4
+        },
+        "sunrise": {
+          "min": -1,
+          "max": 1,
+          "mean_abs": 0.4
+        },
+        "dhuhr": {
+          "min": 0,
+          "max": 1,
+          "mean_abs": 0.3
+        },
+        "asr": {
+          "min": -1,
+          "max": 4,
+          "mean_abs": 1.4
+        },
+        "maghrib": {
+          "min": 1,
+          "max": 3,
+          "mean_abs": 2.3
+        },
+        "isha": {
+          "min": -2,
+          "max": 15,
+          "mean_abs": 3.5
+        }
+      }
+    },
+    {
+      "name": "Salzburg",
+      "id": "11617",
+      "from": "2026-01-01",
+      "to": "2027-01-07",
+      "days": 372,
+      "app_minus_official": {
+        "fajr": {
+          "min": -11,
+          "max": 2,
+          "mean_abs": 2.2
+        },
+        "sunrise": {
+          "min": -1,
+          "max": 1,
+          "mean_abs": 0.2
+        },
+        "dhuhr": {
+          "min": -1,
+          "max": 1,
+          "mean_abs": 0.1
+        },
+        "asr": {
+          "min": -1,
+          "max": 3,
+          "mean_abs": 1.2
+        },
+        "maghrib": {
+          "min": 1,
+          "max": 3,
+          "mean_abs": 1.9
+        },
+        "isha": {
+          "min": -5,
+          "max": 9,
+          "mean_abs": 2.2
+        }
+      }
+    },
+    {
+      "name": "Innsbruck",
+      "id": "11596",
+      "from": "2026-01-01",
+      "to": "2027-01-07",
+      "days": 372,
+      "app_minus_official": {
+        "fajr": {
+          "min": -8,
+          "max": 5,
+          "mean_abs": 1.5
+        },
+        "sunrise": {
+          "min": -1,
+          "max": 1,
+          "mean_abs": 0.2
+        },
+        "dhuhr": {
+          "min": -1,
+          "max": 1,
+          "mean_abs": 0.1
+        },
+        "asr": {
+          "min": -1,
+          "max": 3,
+          "mean_abs": 1.1
+        },
+        "maghrib": {
+          "min": 1,
+          "max": 3,
+          "mean_abs": 1.9
+        },
+        "isha": {
+          "min": -6,
+          "max": 5,
+          "mean_abs": 2.0
+        }
+      }
+    },
+    {
+      "name": "Bregenz",
+      "id": "11619",
+      "from": "2026-01-01",
+      "to": "2027-01-07",
+      "days": 372,
+      "app_minus_official": {
+        "fajr": {
+          "min": -9,
+          "max": 3,
+          "mean_abs": 1.7
+        },
+        "sunrise": {
+          "min": -1,
+          "max": 1,
+          "mean_abs": 0.3
+        },
+        "dhuhr": {
+          "min": -1,
+          "max": 1,
+          "mean_abs": 0.1
+        },
+        "asr": {
+          "min": -1,
+          "max": 3,
+          "mean_abs": 1.1
+        },
+        "maghrib": {
+          "min": 1,
+          "max": 3,
+          "mean_abs": 1.8
+        },
+        "isha": {
+          "min": -7,
+          "max": 6,
+          "mean_abs": 1.9
+        }
+      }
+    }
+  ]
+}

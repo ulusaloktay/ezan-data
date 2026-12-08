@@ -16,6 +16,9 @@ one within radius_km). The country-wide tune, used farther away, takes the
 worst case over all places, so it is on the safe side everywhere we measured.
 Writes prayer_tune.json and reports/prayer/<CC>.json.
 
+A country with "night_rule" in the registry also gets summer limits for imsak and
+isha (night_rule.py). It goes under "adapted", which older app versions ignore.
+
     python3 scripts/prayer_check.py [--country TR]
 """
 
@@ -29,6 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT, load_json, save_json  # noqa: E402
 from prayer_sources import FETCHERS, PRAYERS, aladhan  # noqa: E402
+import night_rule  # noqa: E402
 
 REGISTRY = ROOT / "registry" / "prayer_sources.json"
 TUNE = ROOT / "prayer_tune.json"
@@ -41,6 +45,10 @@ OUTLIER = 5
 # place needs its official table in the app rather than a tune.
 MAX_RESIDUAL_SPREAD = 4
 REGION_RADIUS_KM = 100
+# A summer rule needs the whole year; and if it still misses by this much on
+# some day, the rule no longer describes the authority: a human has to look.
+MIN_NIGHT_DAYS = 300
+MAX_NIGHT_ERROR = 20
 
 
 def round_half_up(value):
@@ -96,6 +104,54 @@ def measure(country):
     return diffs, places
 
 
+def adapt(code, country, problems):
+    """Entry and report for a country that needs a summer rule."""
+    fetch = FETCHERS[country["source"]]
+    per_place = []
+    for place in country["places"]:
+        official = fetch(place)
+        app = {}
+        for year, month in sorted({(d.year, d.month) for d in official}):
+            app.update(aladhan(place, country, year, month))
+            time.sleep(0.3)
+        days = sorted(set(official) & set(app))
+        if len(days) < MIN_NIGHT_DAYS:
+            raise SystemExit(f"{place['name']}: only {len(days)} comparable days")
+        per_place.append((place, days, [(app[d], official[d]) for d in days]))
+
+    minutes, rule = night_rule.fit([pair for _, _, pairs in per_place for pair in pairs])
+    by_month = night_rule.maghrib_by_month(
+        [(d, *pair) for _, days, pairs in per_place for d, pair in zip(days, pairs)])
+
+    places = []
+    for place, days, pairs in per_place:
+        errors = {p: [] for p in PRAYERS}
+        for day, (app_day, official_day) in zip(days, pairs):
+            shown = night_rule.apply(app_day, {**minutes, "maghrib": by_month[day.month - 1]}, rule)
+            for prayer in PRAYERS:
+                errors[prayer].append(night_rule.error(
+                    shown[prayer] + night_rule.MARGIN[prayer], official_day[prayer]))
+        summary = {p: {"min": min(v), "max": max(v),
+                       "mean_abs": round(sum(map(abs, v)) / len(v), 1)} for p, v in errors.items()}
+        for prayer, values in summary.items():
+            if max(-values["min"], values["max"]) > MAX_NIGHT_ERROR:
+                problems.append(f"{code}/{place['name']} {prayer}: still {values['min']:+d}.."
+                                f"{values['max']:+d} min with the summer rule")
+        places.append({"name": place["name"], "id": place["id"], "from": days[0].isoformat(),
+                       "to": days[-1].isoformat(), "days": len(days), "app_minus_official": summary})
+
+    entry = {"official": country["official"], "method": country["method"],
+             "school": country["school"], "latitude_adjustment": country["latitude_adjustment"],
+             "minutes": minutes, "night": rule, "maghrib_by_month": by_month, "regions": []}
+    report = {"official": country["official"], "checked_at": date.today().isoformat(),
+              "minutes": minutes, "night": rule, "maghrib_by_month": by_month, "places": places}
+    print(f"{code}: minutes {minutes}, night {rule}, maghrib by month {by_month}")
+    for place in places:
+        print(f"    {place['name']}: " + ", ".join(
+            f"{p} {v['min']:+d}..{v['max']:+d}" for p, v in place["app_minus_official"].items()))
+    return entry, report
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--country", help="Only this country code")
@@ -104,10 +160,17 @@ def main():
     registry = load_json(REGISTRY)["countries"]
     tunes = load_json(TUNE) if TUNE.exists() else {"_version": "1.0.0", "countries": {}}
     before = dict(tunes["countries"])
+    adapted = tunes.get("adapted", {})
+    adapted_before = dict(adapted)
     problems = []
 
     for code, country in registry.items():
         if args.country and code != args.country:
+            continue
+        if country.get("night_rule"):
+            adapted[code], report = adapt(code, country, problems)
+            REPORTS.mkdir(parents=True, exist_ok=True)
+            save_json(REPORTS / f"{code}.json", report)
             continue
         diffs, places = measure(country)
         never_late = country.get("fajr_never_late", False)
@@ -152,7 +215,8 @@ def main():
             print("PROBLEM:", line)
         sys.exit(1)
 
-    if tunes["countries"] != before:
+    changed = tunes["countries"] != before or adapted != adapted_before
+    if changed:
         major, minor, patch = (int(p) for p in tunes["_version"].split("."))
         tunes["_version"] = f"{major}.{minor}.{patch + 1}" if before else tunes["_version"]
         tunes["_lastUpdate"] = date.today().isoformat()
@@ -162,8 +226,11 @@ def main():
         "see reports/prayer/ for the measurements."
     )
     tunes["countries"] = {k: tunes["countries"][k] for k in sorted(tunes["countries"])}
-    save_json(TUNE, {k: tunes[k] for k in ("_comment", "_version", "_lastUpdate", "countries") if k in tunes})
-    print("prayer_tune.json", "updated to v" + tunes["_version"] if tunes["countries"] != before else "unchanged")
+    if adapted:
+        tunes["adapted"] = {k: adapted[k] for k in sorted(adapted)}
+    save_json(TUNE, {k: tunes[k] for k in ("_comment", "_version", "_lastUpdate", "countries", "adapted")
+                     if k in tunes})
+    print("prayer_tune.json", "updated to v" + tunes["_version"] if changed else "unchanged")
 
 
 if __name__ == "__main__":

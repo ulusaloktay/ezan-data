@@ -300,6 +300,138 @@
           "lng": 43.3729
         }
       ]
+    },
+    "DE": {
+      "official": "Diyanet İşleri Başkanlığı",
+      "source": "diyanet",
+      "method": 13,
+      "school": 0,
+      "latitude_adjustment": 3,
+      "night_rule": true,
+      "places": [
+        {
+          "name": "Berlin",
+          "id": "11002",
+          "lat": 52.52,
+          "lng": 13.405
+        },
+        {
+          "name": "Hamburg",
+          "id": "11012",
+          "lat": 53.5511,
+          "lng": 9.9937
+        },
+        {
+          "name": "Köln",
+          "id": "11019",
+          "lat": 50.9375,
+          "lng": 6.9603
+        },
+        {
+          "name": "Frankfurt",
+          "id": "11010",
+          "lat": 50.1109,
+          "lng": 8.6821
+        },
+        {
+          "name": "Stuttgart",
+          "id": "11027",
+          "lat": 48.7758,
+          "lng": 9.1829
+        },
+        {
+          "name": "München",
+          "id": "11022",
+          "lat": 48.1351,
+          "lng": 11.582
+        }
+      ]
+    },
+    "AT": {
+      "official": "Diyanet İşleri Başkanlığı",
+      "source": "diyanet",
+      "method": 13,
+      "school": 0,
+      "latitude_adjustment": 3,
+      "night_rule": true,
+      "places": [
+        {
+          "name": "Wien",
+          "id": "11618",
+          "lat": 48.2082,
+          "lng": 16.3738
+        },
+        {
+          "name": "Graz",
+          "id": "11600",
+          "lat": 47.0707,
+          "lng": 15.4395
+        },
+        {
+          "name": "Linz",
+          "id": "11615",
+          "lat": 48.3069,
+          "lng": 14.2858
+        },
+        {
+          "name": "Salzburg",
+          "id": "11617",
+          "lat": 47.8095,
+          "lng": 13.055
+        },
+        {
+          "name": "Innsbruck",
+          "id": "11596",
+          "lat": 47.2692,
+          "lng": 11.4041
+        },
+        {
+          "name": "Bregenz",
+          "id": "11619",
+          "lat": 47.5031,
+          "lng": 9.7471
+        }
+      ]
+    },
+    "NL": {
+      "official": "Diyanet İşleri Başkanlığı",
+      "source": "diyanet",
+      "method": 13,
+      "school": 0,
+      "latitude_adjustment": 3,
+      "night_rule": true,
+      "places": [
+        {
+          "name": "Amsterdam",
+          "id": "13976",
+          "lat": 52.3676,
+          "lng": 4.9041
+        },
+        {
+          "name": "Rotterdam",
+          "id": "13980",
+          "lat": 51.9244,
+          "lng": 4.4777
+        },
+        {
+          "name": "Groningen",
+          "id": "13979",
+          "lat": 53.2194,
+          "lng": 6.5665
+        },
+        {
+          "name": "Maastricht",
+          "id": "13904",
+          "lat": 50.8514,
+          "lng": 5.691
+        },
+        {
+          "name": "Enschede",
+          "id": "13883",
+          "lat": 52.2215,
+          "lng": 6.8937
+        }
+      ]
     }
   }
 }

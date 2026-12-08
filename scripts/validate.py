@@ -35,7 +35,17 @@ def validate_prayer_tune(base_path):
     version = str(data.get("_version", ""))
     if not SEMVER.match(version):
         errors.append(f"prayer_tune.json: _version {version!r} is not x.y.z")
-    for code, country in data.get("countries", {}).items():
+    adapted = data.get("adapted", {})
+    for code, country in adapted.items():
+        night = country.get("night")
+        if not isinstance(night, dict) or set(night) != {"fajr", "isha"} or not all(
+                isinstance(v, float) and 0.1 <= v <= 0.3 for v in night.values()):
+            errors.append(f"prayer_tune {code}: night must give fajr and isha shares between 0.1 and 0.3")
+        by_month = country.get("maghrib_by_month")
+        if not isinstance(by_month, list) or len(by_month) != 12 or not all(
+                isinstance(v, int) and not isinstance(v, bool) and abs(v) <= MAX_TUNE for v in by_month):
+            errors.append(f"prayer_tune {code}: maghrib_by_month must be 12 integers within ±{MAX_TUNE}")
+    for code, country in [*data.get("countries", {}).items(), *adapted.items()]:
         for field in ("method", "school", "latitude_adjustment"):
             if not isinstance(country.get(field), int):
                 errors.append(f"prayer_tune {code}: {field} must be an integer")
@@ -53,7 +63,8 @@ def validate_prayer_tune(base_path):
                     errors.append(f"prayer_tune {code}/{where}/{prayer}: {value!r} is not an integer within ±{MAX_TUNE}")
     if base_path and Path(base_path).exists() and SEMVER.match(version):
         base = load_json(base_path)
-        if base.get("countries") != data.get("countries") and \
+        published = (base.get("countries"), base.get("adapted", {}))
+        if published != (data.get("countries"), adapted) and \
                 version_tuple(version) <= version_tuple(str(base.get("_version", "0.0.0"))):
             errors.append(f"prayer_tune.json changed but _version {version} is not above {base.get('_version')}")
     return errors
