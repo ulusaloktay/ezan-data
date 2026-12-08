@@ -1,0 +1,49 @@
+name: Official tables
+
+# Publishes official tables for places where calculated times are wrong (tables/).
+# Several times a day: Tajikistan only shows the current month.
+on:
+  schedule:
+    - cron: "5 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: official-tables
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s tests
+      - name: Fetch tables
+        id: fetch
+        continue-on-error: true
+        run: python3 -I scripts/official_tables.py 2>&1 | tee /tmp/tables.txt; exit ${PIPESTATUS[0]}
+        shell: bash
+      # Places that failed keep their previous file, so the rest is published.
+      - name: Publish
+        run: |
+          git add tables
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Official tables $(date -u +%F)"
+          git pull --rebase -q
+          git push
+      - name: Report failures
+        if: steps.fetch.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          grep -E "FAILED|Error" /tmp/tables.txt | head -50 > /tmp/body.md || tail -30 /tmp/tables.txt > /tmp/body.md
+          open=$(gh issue list --state open --search "Official tables failed in:title" --json number --jq length)
+          [ "$open" = "0" ] && gh issue create --title "Official tables failed $(date -u +%F)" --body-file /tmp/body.md
+          exit 1

@@ -1,0 +1,111 @@
+{
+  "places": [
+    {
+      "id": "tj-dushanbe",
+      "source": "tajikistan",
+      "country": "TJ",
+      "name": "Dushanbe",
+      "lat": 38.5598,
+      "lng": 68.787
+    },
+    {
+      "id": "no-tromso",
+      "source": "diyanet",
+      "source_id": "15689",
+      "country": "NO",
+      "name": "Tromsø",
+      "lat": 69.6492,
+      "lng": 18.9553
+    },
+    {
+      "id": "no-narvik",
+      "source": "diyanet",
+      "source_id": "27075",
+      "country": "NO",
+      "name": "Narvik",
+      "lat": 68.4385,
+      "lng": 17.4272
+    },
+    {
+      "id": "no-bodo",
+      "source": "diyanet",
+      "source_id": "15695",
+      "country": "NO",
+      "name": "Bodø",
+      "lat": 67.2804,
+      "lng": 14.4049
+    },
+    {
+      "id": "no-trondheim",
+      "source": "diyanet",
+      "source_id": "15701",
+      "country": "NO",
+      "name": "Trondheim",
+      "lat": 63.4305,
+      "lng": 10.3951
+    },
+    {
+      "id": "se-kiruna",
+      "source": "diyanet",
+      "source_id": "14400",
+      "country": "SE",
+      "name": "Kiruna",
+      "lat": 67.8558,
+      "lng": 20.2253
+    },
+    {
+      "id": "se-lulea",
+      "source": "diyanet",
+      "source_id": "14365",
+      "country": "SE",
+      "name": "Luleå",
+      "lat": 65.5848,
+      "lng": 22.1547
+    },
+    {
+      "id": "se-umea",
+      "source": "diyanet",
+      "source_id": "14401",
+      "country": "SE",
+      "name": "Umeå",
+      "lat": 63.8258,
+      "lng": 20.263
+    },
+    {
+      "id": "fi-rovaniemi",
+      "source": "diyanet",
+      "source_id": "12923",
+      "country": "FI",
+      "name": "Rovaniemi",
+      "lat": 66.5039,
+      "lng": 25.7294
+    },
+    {
+      "id": "fi-oulu",
+      "source": "diyanet",
+      "source_id": "12919",
+      "country": "FI",
+      "name": "Oulu",
+      "lat": 65.0121,
+      "lng": 25.4651
+    },
+    {
+      "id": "is-reykjavik",
+      "source": "diyanet",
+      "source_id": "14694",
+      "country": "IS",
+      "name": "Reykjavík",
+      "lat": 64.1466,
+      "lng": -21.9426
+    },
+    {
+      "id": "ru-murmansk",
+      "source": "diyanet",
+      "source_id": "16156",
+      "country": "RU",
+      "name": "Murmansk",
+      "lat": 68.9585,
+      "lng": 33.0827
+    }
+  ]
+}
