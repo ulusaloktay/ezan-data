@@ -1,20 +1,193 @@
 {
   "_comment": "Countries whose official prayer-time tables we compare against. method/school/latitude_adjustment must be what the app sends to Aladhan for that country (authorityCalculationMethod / authorityAsrSchool in the app); a tune is only applied when the user's settings match. Pick reference places that cover the country's east/west and north/south extremes.",
   "countries": {
-    "TR": {
-      "official": "Diyanet İşleri Başkanlığı",
-      "source": "diyanet",
-      "method": 13,
+    "ID": {
+      "official": "Kemenag RI",
+      "source": "kemenag",
+      "method": 20,
       "school": 0,
       "latitude_adjustment": 3,
       "places": [
-        {"name": "İstanbul", "id": "9541", "lat": 41.0082, "lng": 28.9784},
-        {"name": "Ankara", "id": "9206", "lat": 39.9334, "lng": 32.8597},
-        {"name": "İzmir", "id": "9560", "lat": 38.4237, "lng": 27.1428},
-        {"name": "Adana", "id": "9146", "lat": 37.0, "lng": 35.3213},
-        {"name": "Edirne", "id": "9419", "lat": 41.6771, "lng": 26.5557},
-        {"name": "Erzurum", "id": "9451", "lat": 39.9043, "lng": 41.2679},
-        {"name": "Van", "id": "9930", "lat": 38.5012, "lng": 43.3729}
+        {
+          "name": "Jakarta",
+          "id": "1301",
+          "lat": -6.2088,
+          "lng": 106.8456
+        },
+        {
+          "name": "Surabaya",
+          "id": "1638",
+          "lat": -7.2575,
+          "lng": 112.7521
+        },
+        {
+          "name": "Medan",
+          "id": "0228",
+          "lat": 3.5952,
+          "lng": 98.6722
+        },
+        {
+          "name": "Banda Aceh",
+          "id": "0119",
+          "lat": 5.5483,
+          "lng": 95.3238
+        },
+        {
+          "name": "Pontianak",
+          "id": "2013",
+          "lat": -0.0263,
+          "lng": 109.3425
+        },
+        {
+          "name": "Denpasar",
+          "id": "1709",
+          "lat": -8.6705,
+          "lng": 115.2126
+        },
+        {
+          "name": "Makassar",
+          "id": "2622",
+          "lat": -5.1477,
+          "lng": 119.4327
+        },
+        {
+          "name": "Jayapura",
+          "id": "3329",
+          "lat": -2.5337,
+          "lng": 140.7181
+        }
+      ]
+    },
+    "KZ": {
+      "official": "Spiritual Administration of Muslims of Kazakhstan",
+      "source": "muftyat",
+      "method": 14,
+      "school": 1,
+      "latitude_adjustment": 3,
+      "places": [
+        {
+          "name": "Almaty",
+          "id": "Almaty",
+          "lat": 43.238293,
+          "lng": 76.945465
+        },
+        {
+          "name": "Astana",
+          "id": "Astana",
+          "lat": 51.133333,
+          "lng": 71.433333
+        },
+        {
+          "name": "Shymkent",
+          "id": "Shymkent",
+          "lat": 42.368009,
+          "lng": 69.612769
+        },
+        {
+          "name": "Aktau",
+          "id": "Aktau",
+          "lat": 43.635379,
+          "lng": 51.169135
+        },
+        {
+          "name": "Oral",
+          "id": "Oral",
+          "lat": 51.204019,
+          "lng": 51.370537
+        },
+        {
+          "name": "Oskemen",
+          "id": "Oskemen",
+          "lat": 49.948325,
+          "lng": 82.627848
+        }
+      ],
+      "fajr_never_late": true
+    },
+    "LK": {
+      "official": "All Ceylon Jamiyyathul Ulama",
+      "source": "acju",
+      "method": 1,
+      "school": 1,
+      "latitude_adjustment": 3,
+      "places": [
+        {
+          "name": "Colombo",
+          "id": "Colombo",
+          "school": 1,
+          "lat": 6.9271,
+          "lng": 79.8612
+        }
+      ],
+      "fajr_never_late": true
+    },
+    "MA": {
+      "official": "Ministère des Habous et des Affaires Islamiques",
+      "source": "habous",
+      "method": 21,
+      "school": 0,
+      "latitude_adjustment": 3,
+      "places": [
+        {
+          "name": "Rabat",
+          "id": "1",
+          "lat": 34.0209,
+          "lng": -6.8416
+        },
+        {
+          "name": "Casablanca",
+          "id": "58",
+          "lat": 33.5731,
+          "lng": -7.5898
+        },
+        {
+          "name": "Fes",
+          "id": "81",
+          "lat": 34.0331,
+          "lng": -5.0003
+        },
+        {
+          "name": "Marrakesh",
+          "id": "104",
+          "lat": 31.6295,
+          "lng": -7.9811
+        },
+        {
+          "name": "Tangier",
+          "id": "14",
+          "lat": 35.7595,
+          "lng": -5.834
+        },
+        {
+          "name": "Agadir",
+          "id": "117",
+          "lat": 30.4278,
+          "lng": -9.5981
+        },
+        {
+          "name": "Oujda",
+          "id": "31",
+          "lat": 34.6867,
+          "lng": -1.9114
+        },
+        {
+          "name": "Laayoune",
+          "id": "156",
+          "lat": 27.1253,
+          "lng": -13.1625
+        },
+        {
+          "name": "Errachidia",
+          "id": "128",
+          "lat": 31.9314,
+          "lng": -4.4244
+        },
+        {
+          "name": "Dakhla",
+          "id": "165",
+          "lat": 23.6848,
+          "lng": -15.958
+        }
       ]
     },
     "MY": {
@@ -24,12 +197,108 @@
       "school": 0,
       "latitude_adjustment": 3,
       "places": [
-        {"name": "Kuala Lumpur", "id": "WLY01", "lat": 3.139, "lng": 101.6869},
-        {"name": "Johor Bahru", "id": "JHR02", "lat": 1.4927, "lng": 103.7414},
-        {"name": "George Town", "id": "PNG01", "lat": 5.4141, "lng": 100.3288},
-        {"name": "Kota Bharu", "id": "KTN01", "lat": 6.1254, "lng": 102.2381},
-        {"name": "Kota Kinabalu", "id": "SBH07", "lat": 5.9804, "lng": 116.0735},
-        {"name": "Kuching", "id": "SWK08", "lat": 1.5533, "lng": 110.3592}
+        {
+          "name": "Kuala Lumpur",
+          "id": "WLY01",
+          "lat": 3.139,
+          "lng": 101.6869
+        },
+        {
+          "name": "Johor Bahru",
+          "id": "JHR02",
+          "lat": 1.4927,
+          "lng": 103.7414
+        },
+        {
+          "name": "George Town",
+          "id": "PNG01",
+          "lat": 5.4141,
+          "lng": 100.3288
+        },
+        {
+          "name": "Kota Bharu",
+          "id": "KTN01",
+          "lat": 6.1254,
+          "lng": 102.2381
+        },
+        {
+          "name": "Kota Kinabalu",
+          "id": "SBH07",
+          "lat": 5.9804,
+          "lng": 116.0735
+        },
+        {
+          "name": "Kuching",
+          "id": "SWK08",
+          "lat": 1.5533,
+          "lng": 110.3592
+        }
+      ]
+    },
+    "SG": {
+      "official": "MUIS",
+      "source": "muis",
+      "method": 11,
+      "school": 0,
+      "latitude_adjustment": 3,
+      "places": [
+        {
+          "name": "Singapore",
+          "id": "d_a6a206cba471fe04b62dd886ef5eaf22",
+          "lat": 1.3521,
+          "lng": 103.8198
+        }
+      ]
+    },
+    "TR": {
+      "official": "Diyanet İşleri Başkanlığı",
+      "source": "diyanet",
+      "method": 13,
+      "school": 0,
+      "latitude_adjustment": 3,
+      "places": [
+        {
+          "name": "İstanbul",
+          "id": "9541",
+          "lat": 41.0082,
+          "lng": 28.9784
+        },
+        {
+          "name": "Ankara",
+          "id": "9206",
+          "lat": 39.9334,
+          "lng": 32.8597
+        },
+        {
+          "name": "İzmir",
+          "id": "9560",
+          "lat": 38.4237,
+          "lng": 27.1428
+        },
+        {
+          "name": "Adana",
+          "id": "9146",
+          "lat": 37.0,
+          "lng": 35.3213
+        },
+        {
+          "name": "Edirne",
+          "id": "9419",
+          "lat": 41.6771,
+          "lng": 26.5557
+        },
+        {
+          "name": "Erzurum",
+          "id": "9451",
+          "lat": 39.9043,
+          "lng": 41.2679
+        },
+        {
+          "name": "Van",
+          "id": "9930",
+          "lat": 38.5012,
+          "lng": 43.3729
+        }
       ]
     }
   }

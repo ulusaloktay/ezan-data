@@ -1,0 +1,113 @@
+{
+  "official": "MUIS",
+  "checked_at": "2026-12-08",
+  "country_tune_minutes": {
+    "fajr": 1,
+    "sunrise": 0,
+    "dhuhr": 2,
+    "asr": 2,
+    "maghrib": 2,
+    "isha": 2
+  },
+  "country_after_tune_min_max": {
+    "fajr": [
+      -1,
+      1
+    ],
+    "sunrise": [
+      -1,
+      0
+    ],
+    "dhuhr": [
+      0,
+      1
+    ],
+    "asr": [
+      0,
+      3
+    ],
+    "maghrib": [
+      0,
+      2
+    ],
+    "isha": [
+      0,
+      2
+    ]
+  },
+  "places": [
+    {
+      "name": "Singapore",
+      "id": "d_a6a206cba471fe04b62dd886ef5eaf22",
+      "from": "2025-12-31",
+      "to": "2026-12-31",
+      "days": 366,
+      "app_minus_official": {
+        "fajr": {
+          "min": -2,
+          "max": 0,
+          "median": 0.0
+        },
+        "sunrise": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        },
+        "dhuhr": {
+          "min": -2,
+          "max": -1,
+          "median": -2.0
+        },
+        "asr": {
+          "min": -2,
+          "max": 1,
+          "median": -1.0
+        },
+        "maghrib": {
+          "min": -2,
+          "max": 0,
+          "median": -1.0
+        },
+        "isha": {
+          "min": -2,
+          "max": 0,
+          "median": -1.0
+        }
+      },
+      "tune_minutes": {
+        "fajr": 1,
+        "sunrise": 0,
+        "dhuhr": 2,
+        "asr": 2,
+        "maghrib": 2,
+        "isha": 2
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -1,
+          1
+        ],
+        "sunrise": [
+          -1,
+          0
+        ],
+        "dhuhr": [
+          0,
+          1
+        ],
+        "asr": [
+          0,
+          3
+        ],
+        "maghrib": [
+          0,
+          2
+        ],
+        "isha": [
+          0,
+          2
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "official": "All Ceylon Jamiyyathul Ulama",
+  "checked_at": "2026-12-08",
+  "country_tune_minutes": {
+    "fajr": -9,
+    "sunrise": -1,
+    "dhuhr": 2,
+    "asr": 4,
+    "maghrib": 2,
+    "isha": 2
+  },
+  "country_after_tune_min_max": {
+    "fajr": [
+      -3,
+      0
+    ],
+    "sunrise": [
+      -2,
+      0
+    ],
+    "dhuhr": [
+      0,
+      1
+    ],
+    "asr": [
+      0,
+      4
+    ],
+    "maghrib": [
+      0,
+      1
+    ],
+    "isha": [
+      0,
+      2
+    ]
+  },
+  "places": [
+    {
+      "name": "Colombo",
+      "id": "Colombo",
+      "from": "2026-01-01",
+      "to": "2026-12-31",
+      "days": 335,
+      "app_minus_official": {
+        "fajr": {
+          "min": 6,
+          "max": 9,
+          "median": 7
+        },
+        "sunrise": {
+          "min": -1,
+          "max": 1,
+          "median": 0
+        },
+        "dhuhr": {
+          "min": -2,
+          "max": -1,
+          "median": -1
+        },
+        "asr": {
+          "min": -4,
+          "max": 0,
+          "median": -1
+        },
+        "maghrib": {
+          "min": -2,
+          "max": -1,
+          "median": -1
+        },
+        "isha": {
+          "min": -2,
+          "max": 0,
+          "median": -1
+        }
+      },
+      "tune_minutes": {
+        "fajr": -9,
+        "sunrise": -1,
+        "dhuhr": 2,
+        "asr": 4,
+        "maghrib": 2,
+        "isha": 2
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -3,
+          0
+        ],
+        "sunrise": [
+          -2,
+          0
+        ],
+        "dhuhr": [
+          0,
+          1
+        ],
+        "asr": [
+          0,
+          4
+        ],
+        "maghrib": [
+          0,
+          1
+        ],
+        "isha": [
+          0,
+          2
+        ]
+      }
+    }
+  ]
+}

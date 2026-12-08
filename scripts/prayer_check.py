@@ -5,7 +5,8 @@ diff = app time - official time (minutes) for each day both sources cover.
 The tune is the number of minutes the app adds to each prayer:
 
 - fajr (the app shows one time for both the end of suhoor and the start of
-  fajr): minimise the largest error either way.
+  fajr): minimise the largest error either way. A country with
+  "fajr_never_late" is treated like sunrise instead.
 - sunrise (end of fajr time): never later than official  -> tune = -max(diff)
 - dhuhr, asr, maghrib, isha: never earlier than official -> tune = -min(diff)
   (praying or breaking the fast before the official time is the worse error)
@@ -46,17 +47,17 @@ def round_half_up(value):
     return int(value + 0.5) if value >= 0 else -int(-value + 0.5)
 
 
-def tune_for(prayer, diffs):
+def tune_for(prayer, diffs, fajr_never_late=False):
     low, high = min(diffs), max(diffs)
-    if prayer == "fajr":
+    if prayer == "fajr" and not fajr_never_late:
         return -round_half_up((low + high) / 2)
-    if prayer == "sunrise":
+    if prayer in ("fajr", "sunrise"):
         return -high
     return -low
 
 
-def tune_and_residual(diffs, where, problems):
-    minutes = {p: tune_for(p, diffs[p]) for p in PRAYERS}
+def tune_and_residual(diffs, where, problems, fajr_never_late=False):
+    minutes = {p: tune_for(p, diffs[p], fajr_never_late) for p in PRAYERS}
     residual = {p: [min(diffs[p]) + minutes[p], max(diffs[p]) + minutes[p]] for p in PRAYERS}
     for prayer, value in minutes.items():
         if abs(value) > MAX_TUNE:
@@ -82,7 +83,9 @@ def measure(country):
             values = [app[d][prayer] - official[d][prayer] for d in days]
             median = statistics.median(values)
             outliers = [(d.isoformat(), v) for d, v in zip(days, values) if abs(v - median) > OUTLIER]
-            if outliers:
+            # With fajr_never_late the tune follows the latest day, so days where the app
+            # is far earlier (high-latitude summers) cannot make anything late.
+            if outliers and not (prayer == "fajr" and country.get("fajr_never_late")):
                 raise SystemExit(f"{place['name']} {prayer}: suspicious days {outliers[:5]}; check the official table")
             diffs[prayer].extend(values)
             place_diffs[prayer] = values
@@ -107,12 +110,15 @@ def main():
         if args.country and code != args.country:
             continue
         diffs, places = measure(country)
-        minutes, residual = tune_and_residual(diffs, code, problems)
+        never_late = country.get("fajr_never_late", False)
+        minutes, residual = tune_and_residual(diffs, code, problems, never_late)
         regions = []
         for entry in places:
             place = entry["place"]
-            region_minutes, region_residual = tune_and_residual(entry["diffs"], place["name"], problems)
+            region_minutes, region_residual = tune_and_residual(entry["diffs"], place["name"], problems, never_late)
             for prayer, (low, high) in region_residual.items():
+                if never_late and prayer == "fajr":
+                    continue
                 if high - low > MAX_RESIDUAL_SPREAD:
                     problems.append(f"{code}/{place['name']} {prayer}: still {low:+d}..{high:+d} min after "
                                     "tuning; a constant tune is not enough here")

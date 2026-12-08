@@ -1,0 +1,478 @@
+{
+  "official": "Spiritual Administration of Muslims of Kazakhstan",
+  "checked_at": "2026-12-08",
+  "country_tune_minutes": {
+    "fajr": 5,
+    "sunrise": -5,
+    "dhuhr": 5,
+    "asr": 7,
+    "maghrib": 5,
+    "isha": 0
+  },
+  "country_after_tune_min_max": {
+    "fajr": [
+      -8,
+      0
+    ],
+    "sunrise": [
+      -2,
+      0
+    ],
+    "dhuhr": [
+      0,
+      2
+    ],
+    "asr": [
+      0,
+      5
+    ],
+    "maghrib": [
+      0,
+      2
+    ],
+    "isha": [
+      0,
+      0
+    ]
+  },
+  "places": [
+    {
+      "name": "Almaty",
+      "id": "Almaty",
+      "from": "2026-01-01",
+      "to": "2026-12-31",
+      "days": 365,
+      "app_minus_official": {
+        "fajr": {
+          "min": -10,
+          "max": -5,
+          "median": -6
+        },
+        "sunrise": {
+          "min": 3,
+          "max": 3,
+          "median": 3
+        },
+        "dhuhr": {
+          "min": -3,
+          "max": -3,
+          "median": -3
+        },
+        "asr": {
+          "min": -4,
+          "max": -2,
+          "median": -3
+        },
+        "maghrib": {
+          "min": -3,
+          "max": -3,
+          "median": -3
+        },
+        "isha": {
+          "min": 0,
+          "max": 0,
+          "median": 0
+        }
+      },
+      "tune_minutes": {
+        "fajr": 5,
+        "sunrise": -3,
+        "dhuhr": 3,
+        "asr": 4,
+        "maghrib": 3,
+        "isha": 0
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -5,
+          0
+        ],
+        "sunrise": [
+          0,
+          0
+        ],
+        "dhuhr": [
+          0,
+          0
+        ],
+        "asr": [
+          0,
+          2
+        ],
+        "maghrib": [
+          0,
+          0
+        ],
+        "isha": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Astana",
+      "id": "Astana",
+      "from": "2026-01-01",
+      "to": "2026-12-31",
+      "days": 365,
+      "app_minus_official": {
+        "fajr": {
+          "min": -13,
+          "max": -6,
+          "median": -7
+        },
+        "sunrise": {
+          "min": 5,
+          "max": 5,
+          "median": 5
+        },
+        "dhuhr": {
+          "min": -5,
+          "max": -5,
+          "median": -5
+        },
+        "asr": {
+          "min": -7,
+          "max": -4,
+          "median": -5
+        },
+        "maghrib": {
+          "min": -5,
+          "max": -5,
+          "median": -5
+        },
+        "isha": {
+          "min": 0,
+          "max": 0,
+          "median": 0
+        }
+      },
+      "tune_minutes": {
+        "fajr": 6,
+        "sunrise": -5,
+        "dhuhr": 5,
+        "asr": 7,
+        "maghrib": 5,
+        "isha": 0
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -7,
+          0
+        ],
+        "sunrise": [
+          0,
+          0
+        ],
+        "dhuhr": [
+          0,
+          0
+        ],
+        "asr": [
+          0,
+          3
+        ],
+        "maghrib": [
+          0,
+          0
+        ],
+        "isha": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Shymkent",
+      "id": "Shymkent",
+      "from": "2026-01-01",
+      "to": "2026-12-31",
+      "days": 365,
+      "app_minus_official": {
+        "fajr": {
+          "min": -10,
+          "max": -5,
+          "median": -6
+        },
+        "sunrise": {
+          "min": 3,
+          "max": 3,
+          "median": 3
+        },
+        "dhuhr": {
+          "min": -3,
+          "max": -3,
+          "median": -3
+        },
+        "asr": {
+          "min": -4,
+          "max": -2,
+          "median": -3
+        },
+        "maghrib": {
+          "min": -3,
+          "max": -3,
+          "median": -3
+        },
+        "isha": {
+          "min": 0,
+          "max": 0,
+          "median": 0
+        }
+      },
+      "tune_minutes": {
+        "fajr": 5,
+        "sunrise": -3,
+        "dhuhr": 3,
+        "asr": 4,
+        "maghrib": 3,
+        "isha": 0
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -5,
+          0
+        ],
+        "sunrise": [
+          0,
+          0
+        ],
+        "dhuhr": [
+          0,
+          0
+        ],
+        "asr": [
+          0,
+          2
+        ],
+        "maghrib": [
+          0,
+          0
+        ],
+        "isha": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Aktau",
+      "id": "Aktau",
+      "from": "2026-01-01",
+      "to": "2026-12-31",
+      "days": 365,
+      "app_minus_official": {
+        "fajr": {
+          "min": -10,
+          "max": -5,
+          "median": -6
+        },
+        "sunrise": {
+          "min": 3,
+          "max": 3,
+          "median": 3
+        },
+        "dhuhr": {
+          "min": -3,
+          "max": -3,
+          "median": -3
+        },
+        "asr": {
+          "min": -4,
+          "max": -2,
+          "median": -3
+        },
+        "maghrib": {
+          "min": -3,
+          "max": -3,
+          "median": -3
+        },
+        "isha": {
+          "min": 0,
+          "max": 0,
+          "median": 0
+        }
+      },
+      "tune_minutes": {
+        "fajr": 5,
+        "sunrise": -3,
+        "dhuhr": 3,
+        "asr": 4,
+        "maghrib": 3,
+        "isha": 0
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -5,
+          0
+        ],
+        "sunrise": [
+          0,
+          0
+        ],
+        "dhuhr": [
+          0,
+          0
+        ],
+        "asr": [
+          0,
+          2
+        ],
+        "maghrib": [
+          0,
+          0
+        ],
+        "isha": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Oral",
+      "id": "Oral",
+      "from": "2026-01-01",
+      "to": "2026-12-31",
+      "days": 365,
+      "app_minus_official": {
+        "fajr": {
+          "min": -13,
+          "max": -6,
+          "median": -7
+        },
+        "sunrise": {
+          "min": 5,
+          "max": 5,
+          "median": 5
+        },
+        "dhuhr": {
+          "min": -5,
+          "max": -5,
+          "median": -5
+        },
+        "asr": {
+          "min": -7,
+          "max": -3,
+          "median": -5
+        },
+        "maghrib": {
+          "min": -5,
+          "max": -5,
+          "median": -5
+        },
+        "isha": {
+          "min": 0,
+          "max": 0,
+          "median": 0
+        }
+      },
+      "tune_minutes": {
+        "fajr": 6,
+        "sunrise": -5,
+        "dhuhr": 5,
+        "asr": 7,
+        "maghrib": 5,
+        "isha": 0
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -7,
+          0
+        ],
+        "sunrise": [
+          0,
+          0
+        ],
+        "dhuhr": [
+          0,
+          0
+        ],
+        "asr": [
+          0,
+          4
+        ],
+        "maghrib": [
+          0,
+          0
+        ],
+        "isha": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Oskemen",
+      "id": "Oskemen",
+      "from": "2026-01-01",
+      "to": "2026-12-31",
+      "days": 365,
+      "app_minus_official": {
+        "fajr": {
+          "min": -12,
+          "max": -6,
+          "median": -7
+        },
+        "sunrise": {
+          "min": 5,
+          "max": 5,
+          "median": 5
+        },
+        "dhuhr": {
+          "min": -5,
+          "max": -5,
+          "median": -5
+        },
+        "asr": {
+          "min": -7,
+          "max": -3,
+          "median": -5
+        },
+        "maghrib": {
+          "min": -5,
+          "max": -5,
+          "median": -5
+        },
+        "isha": {
+          "min": 0,
+          "max": 0,
+          "median": 0
+        }
+      },
+      "tune_minutes": {
+        "fajr": 6,
+        "sunrise": -5,
+        "dhuhr": 5,
+        "asr": 7,
+        "maghrib": 5,
+        "isha": 0
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -6,
+          0
+        ],
+        "sunrise": [
+          0,
+          0
+        ],
+        "dhuhr": [
+          0,
+          0
+        ],
+        "asr": [
+          0,
+          4
+        ],
+        "maghrib": [
+          0,
+          0
+        ],
+        "isha": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+name: Diyanet tables
+
+# Publishes Diyanet's daily table per district (tr/). Weekly: the pages only
+# change when a new year is added or a correction is made.
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: diyanet-tables
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s tests
+      - name: Fetch tables
+        id: fetch
+        continue-on-error: true
+        run: python3 -I scripts/diyanet_tables.py 2>&1 | tee /tmp/tables.txt; exit ${PIPESTATUS[0]}
+        shell: bash
+      # Districts that failed keep their previous file, so the rest is published.
+      - name: Publish
+        run: |
+          git add tr
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Diyanet tables $(date -u +%F)"
+          git push
+      - name: Report failures
+        if: steps.fetch.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          grep -E "FAILED|Error|SystemExit" /tmp/tables.txt | head -50 > /tmp/body.md || tail -30 /tmp/tables.txt > /tmp/body.md
+          gh issue create --title "Diyanet tables failed $(date -u +%F)" --body-file /tmp/body.md
+          exit 1

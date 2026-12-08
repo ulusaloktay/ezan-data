@@ -1,0 +1,770 @@
+{
+  "official": "Ministère des Habous et des Affaires Islamiques",
+  "checked_at": "2026-12-08",
+  "country_tune_minutes": {
+    "fajr": -1,
+    "sunrise": -7,
+    "dhuhr": 1,
+    "asr": 1,
+    "maghrib": 3,
+    "isha": 1
+  },
+  "country_after_tune_min_max": {
+    "fajr": [
+      -1,
+      0
+    ],
+    "sunrise": [
+      -5,
+      0
+    ],
+    "dhuhr": [
+      0,
+      2
+    ],
+    "asr": [
+      0,
+      2
+    ],
+    "maghrib": [
+      0,
+      5
+    ],
+    "isha": [
+      0,
+      2
+    ]
+  },
+  "places": [
+    {
+      "name": "Rabat",
+      "id": "1",
+      "from": "2026-10-01",
+      "to": "2026-12-31",
+      "days": 92,
+      "app_minus_official": {
+        "fajr": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        },
+        "sunrise": {
+          "min": 2,
+          "max": 4,
+          "median": 3.0
+        },
+        "dhuhr": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        },
+        "asr": {
+          "min": -1,
+          "max": 1,
+          "median": 0.0
+        },
+        "maghrib": {
+          "min": 0,
+          "max": 2,
+          "median": 1.0
+        },
+        "isha": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        }
+      },
+      "tune_minutes": {
+        "fajr": -1,
+        "sunrise": -4,
+        "dhuhr": 1,
+        "asr": 1,
+        "maghrib": 0,
+        "isha": 1
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -1,
+          0
+        ],
+        "sunrise": [
+          -2,
+          0
+        ],
+        "dhuhr": [
+          0,
+          1
+        ],
+        "asr": [
+          0,
+          2
+        ],
+        "maghrib": [
+          0,
+          2
+        ],
+        "isha": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Casablanca",
+      "id": "58",
+      "from": "2026-10-01",
+      "to": "2026-12-31",
+      "days": 92,
+      "app_minus_official": {
+        "fajr": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        },
+        "sunrise": {
+          "min": 3,
+          "max": 4,
+          "median": 3.0
+        },
+        "dhuhr": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        },
+        "asr": {
+          "min": -1,
+          "max": 1,
+          "median": 0.0
+        },
+        "maghrib": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        },
+        "isha": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        }
+      },
+      "tune_minutes": {
+        "fajr": -1,
+        "sunrise": -4,
+        "dhuhr": 1,
+        "asr": 1,
+        "maghrib": 0,
+        "isha": 1
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -1,
+          0
+        ],
+        "sunrise": [
+          -1,
+          0
+        ],
+        "dhuhr": [
+          0,
+          1
+        ],
+        "asr": [
+          0,
+          2
+        ],
+        "maghrib": [
+          0,
+          1
+        ],
+        "isha": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Fes",
+      "id": "81",
+      "from": "2026-10-01",
+      "to": "2026-12-31",
+      "days": 92,
+      "app_minus_official": {
+        "fajr": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        },
+        "sunrise": {
+          "min": 4,
+          "max": 5,
+          "median": 5.0
+        },
+        "dhuhr": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        },
+        "asr": {
+          "min": -1,
+          "max": 1,
+          "median": 0.0
+        },
+        "maghrib": {
+          "min": -1,
+          "max": 0,
+          "median": -1.0
+        },
+        "isha": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        }
+      },
+      "tune_minutes": {
+        "fajr": -1,
+        "sunrise": -5,
+        "dhuhr": 1,
+        "asr": 1,
+        "maghrib": 1,
+        "isha": 1
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -1,
+          0
+        ],
+        "sunrise": [
+          -1,
+          0
+        ],
+        "dhuhr": [
+          0,
+          1
+        ],
+        "asr": [
+          0,
+          2
+        ],
+        "maghrib": [
+          0,
+          1
+        ],
+        "isha": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Marrakesh",
+      "id": "104",
+      "from": "2026-10-01",
+      "to": "2026-12-31",
+      "days": 92,
+      "app_minus_official": {
+        "fajr": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        },
+        "sunrise": {
+          "min": 4,
+          "max": 6,
+          "median": 5.0
+        },
+        "dhuhr": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        },
+        "asr": {
+          "min": -1,
+          "max": 1,
+          "median": 0.0
+        },
+        "maghrib": {
+          "min": -2,
+          "max": 0,
+          "median": -1.0
+        },
+        "isha": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        }
+      },
+      "tune_minutes": {
+        "fajr": -1,
+        "sunrise": -6,
+        "dhuhr": 1,
+        "asr": 1,
+        "maghrib": 2,
+        "isha": 1
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -1,
+          0
+        ],
+        "sunrise": [
+          -2,
+          0
+        ],
+        "dhuhr": [
+          0,
+          1
+        ],
+        "asr": [
+          0,
+          2
+        ],
+        "maghrib": [
+          0,
+          2
+        ],
+        "isha": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Tangier",
+      "id": "14",
+      "from": "2026-10-01",
+      "to": "2026-12-31",
+      "days": 92,
+      "app_minus_official": {
+        "fajr": {
+          "min": 0,
+          "max": 1,
+          "median": 1.0
+        },
+        "sunrise": {
+          "min": 4,
+          "max": 5,
+          "median": 4.0
+        },
+        "dhuhr": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        },
+        "asr": {
+          "min": -1,
+          "max": 1,
+          "median": 1.0
+        },
+        "maghrib": {
+          "min": -1,
+          "max": 1,
+          "median": 0.0
+        },
+        "isha": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        }
+      },
+      "tune_minutes": {
+        "fajr": -1,
+        "sunrise": -5,
+        "dhuhr": 0,
+        "asr": 1,
+        "maghrib": 1,
+        "isha": 0
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -1,
+          0
+        ],
+        "sunrise": [
+          -1,
+          0
+        ],
+        "dhuhr": [
+          0,
+          1
+        ],
+        "asr": [
+          0,
+          2
+        ],
+        "maghrib": [
+          0,
+          2
+        ],
+        "isha": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Agadir",
+      "id": "117",
+      "from": "2026-10-01",
+      "to": "2026-12-31",
+      "days": 92,
+      "app_minus_official": {
+        "fajr": {
+          "min": 0,
+          "max": 1,
+          "median": 1.0
+        },
+        "sunrise": {
+          "min": 4,
+          "max": 5,
+          "median": 4.0
+        },
+        "dhuhr": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        },
+        "asr": {
+          "min": -1,
+          "max": 1,
+          "median": 1.0
+        },
+        "maghrib": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        },
+        "isha": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        }
+      },
+      "tune_minutes": {
+        "fajr": -1,
+        "sunrise": -5,
+        "dhuhr": 0,
+        "asr": 1,
+        "maghrib": 0,
+        "isha": 0
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -1,
+          0
+        ],
+        "sunrise": [
+          -1,
+          0
+        ],
+        "dhuhr": [
+          0,
+          1
+        ],
+        "asr": [
+          0,
+          2
+        ],
+        "maghrib": [
+          0,
+          1
+        ],
+        "isha": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Oujda",
+      "id": "31",
+      "from": "2026-10-01",
+      "to": "2026-12-31",
+      "days": 92,
+      "app_minus_official": {
+        "fajr": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        },
+        "sunrise": {
+          "min": 5,
+          "max": 6,
+          "median": 6.0
+        },
+        "dhuhr": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        },
+        "asr": {
+          "min": -1,
+          "max": 1,
+          "median": 0.0
+        },
+        "maghrib": {
+          "min": -2,
+          "max": -1,
+          "median": -1.0
+        },
+        "isha": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        }
+      },
+      "tune_minutes": {
+        "fajr": -1,
+        "sunrise": -6,
+        "dhuhr": 1,
+        "asr": 1,
+        "maghrib": 2,
+        "isha": 1
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -1,
+          0
+        ],
+        "sunrise": [
+          -1,
+          0
+        ],
+        "dhuhr": [
+          0,
+          1
+        ],
+        "asr": [
+          0,
+          2
+        ],
+        "maghrib": [
+          0,
+          1
+        ],
+        "isha": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Laayoune",
+      "id": "156",
+      "from": "2026-10-01",
+      "to": "2026-12-31",
+      "days": 92,
+      "app_minus_official": {
+        "fajr": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        },
+        "sunrise": {
+          "min": 2,
+          "max": 3,
+          "median": 2.0
+        },
+        "dhuhr": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        },
+        "asr": {
+          "min": -1,
+          "max": 1,
+          "median": 0.0
+        },
+        "maghrib": {
+          "min": 0,
+          "max": 2,
+          "median": 1.0
+        },
+        "isha": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        }
+      },
+      "tune_minutes": {
+        "fajr": -1,
+        "sunrise": -3,
+        "dhuhr": 1,
+        "asr": 1,
+        "maghrib": 0,
+        "isha": 1
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -1,
+          0
+        ],
+        "sunrise": [
+          -1,
+          0
+        ],
+        "dhuhr": [
+          0,
+          1
+        ],
+        "asr": [
+          0,
+          2
+        ],
+        "maghrib": [
+          0,
+          2
+        ],
+        "isha": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Errachidia",
+      "id": "128",
+      "from": "2026-10-01",
+      "to": "2026-12-31",
+      "days": 92,
+      "app_minus_official": {
+        "fajr": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        },
+        "sunrise": {
+          "min": 5,
+          "max": 7,
+          "median": 6.0
+        },
+        "dhuhr": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        },
+        "asr": {
+          "min": -1,
+          "max": 1,
+          "median": 0.0
+        },
+        "maghrib": {
+          "min": -3,
+          "max": -1,
+          "median": -2.0
+        },
+        "isha": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        }
+      },
+      "tune_minutes": {
+        "fajr": -1,
+        "sunrise": -7,
+        "dhuhr": 1,
+        "asr": 1,
+        "maghrib": 3,
+        "isha": 1
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -1,
+          0
+        ],
+        "sunrise": [
+          -2,
+          0
+        ],
+        "dhuhr": [
+          0,
+          1
+        ],
+        "asr": [
+          0,
+          2
+        ],
+        "maghrib": [
+          0,
+          2
+        ],
+        "isha": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Dakhla",
+      "id": "165",
+      "from": "2026-10-01",
+      "to": "2026-12-31",
+      "days": 92,
+      "app_minus_official": {
+        "fajr": {
+          "min": 0,
+          "max": 1,
+          "median": 0.0
+        },
+        "sunrise": {
+          "min": 2,
+          "max": 3,
+          "median": 3.0
+        },
+        "dhuhr": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        },
+        "asr": {
+          "min": -1,
+          "max": 1,
+          "median": 0.0
+        },
+        "maghrib": {
+          "min": 0,
+          "max": 1,
+          "median": 1.0
+        },
+        "isha": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        }
+      },
+      "tune_minutes": {
+        "fajr": -1,
+        "sunrise": -3,
+        "dhuhr": 1,
+        "asr": 1,
+        "maghrib": 0,
+        "isha": 1
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -1,
+          0
+        ],
+        "sunrise": [
+          -1,
+          0
+        ],
+        "dhuhr": [
+          0,
+          1
+        ],
+        "asr": [
+          0,
+          2
+        ],
+        "maghrib": [
+          0,
+          1
+        ],
+        "isha": [
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}

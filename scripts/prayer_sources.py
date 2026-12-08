@@ -6,7 +6,10 @@ minutes after midnight, local time.
 """
 
 import html
+import json
 import re
+import subprocess
+import tempfile
 import urllib.request
 from datetime import date
 
@@ -65,7 +68,116 @@ def jakim(place):
     return table
 
 
-FETCHERS = {"diyanet": diyanet, "jakim": jakim}
+def kemenag(place):
+    """Kemenag (Indonesia) tables for a city, one year, as served by api.myquran.com."""
+    table = {}
+    for month in range(1, 13):
+        url = f"https://api.myquran.com/v2/sholat/jadwal/{place['id']}/{KEMENAG_YEAR}/{month:02d}"
+        for row in http_json(url)["data"]["jadwal"]:
+            table[date.fromisoformat(row["date"])] = dict(zip(PRAYERS, map(minutes, (
+                row["subuh"], row["terbit"], row["dzuhur"], row["ashar"], row["maghrib"], row["isya"]))))
+    return table
+
+
+KEMENAG_YEAR = 2027
+
+
+def muis(place):
+    """MUIS (Singapore) table from data.gov.sg: the latest year published."""
+    url = ("https://data.gov.sg/api/action/datastore_search"
+           f"?resource_id={place['id']}&limit=366&sort=Date%20desc")
+    table = {}
+    for row in http_json(url)["result"]["records"]:
+        values = [minutes(row[k]) for k in ("Subuh", "Syuruk", "Zohor", "Asar", "Maghrib", "Isyak")]
+        # Afternoon times are usually written in 24-hour form, but not always.
+        values[2:] = [v + 720 if v < 11 * 60 else v for v in values[2:]]
+        table[date.fromisoformat(row["Date"])] = dict(zip(PRAYERS, values))
+    return table
+
+
+def parse_habous(script, city):
+    """One month of Morocco's Ministry of Habous data file (data/horaires-YYYY-MM.js)."""
+    data = json.loads(script[script.index("push(") + 5:script.rindex(")")])
+    for town in data["villes"]:
+        if town["c"] == city:
+            return {date(data["annee"], data["mois"], day): dict(zip(PRAYERS, map(minutes, row)))
+                    for day, row in enumerate(town["h"], 1)}
+    raise RuntimeError(f"Habous: no city {city}")
+
+
+def habous(place):
+    """Morocco: every month the ministry's home page currently publishes."""
+    def get(path):
+        request = urllib.request.Request("https://www.habous.gov.ma/" + path,
+                                         headers={"User-Agent": "Mozilla/5.0 (ezan-data)"})
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return response.read().decode("utf-8")
+
+    files = sorted(set(re.findall(r"data/horaires-\d{4}-\d\d\.js", get(""))))
+    table = {}
+    for name in files:
+        table.update(parse_habous(get(name), int(place["id"])))
+    return table
+
+
+def parse_muftyat(payload):
+    return {date.fromisoformat(row["Date"]): {p: minutes(row[p]) for p in PRAYERS}
+            for row in payload["result"]}
+
+
+def muftyat(place):
+    """Spiritual Administration of Muslims of Kazakhstan: the year at the place's coordinates."""
+    return parse_muftyat(http_json(
+        f"https://api.muftyat.kz/prayer-times/{date.today().year}/{place['lat']}/{place['lng']}"))
+
+
+MONTHS_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def parse_acju(text, year, school):
+    """`pdftotext -layout` output of one ACJU zone PDF (both Asr columns are printed)."""
+    table = {}
+    for line in text.splitlines():
+        row = re.match(r"\s*(\d+)-([A-Z][a-z]{2})\s+(.*)", line)
+        if not row:
+            continue
+        found = re.findall(r"(\d+):(\d\d)\s*([AP]M)", row[3])
+        if len(found) != 7:
+            raise RuntimeError(f"ACJU: unreadable row {line.strip()!r}")
+        t = [int(h) % 12 * 60 + int(m) + (720 if half == "PM" else 0) for h, m, half in found]
+        values = (t[0], t[1], t[2], t[4] if school else t[3], t[5], t[6])
+        try:
+            day = date(year, MONTHS_EN.index(row[2]) + 1, int(row[1]))
+        except ValueError:  # the PDFs are perpetual: 29 February in a common year
+            continue
+        table[day] = dict(zip(PRAYERS, values))
+    return table
+
+
+def acju(place):
+    """All Ceylon Jamiyyathul Ulama: the zone PDF currently on the prayer-times page.
+
+    place["id"] is the file's zone name (e.g. "Colombo"). Needs poppler's pdftotext.
+    """
+    def get(url):
+        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (ezan-data)"})
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return response.read()
+
+    page = get("https://www.acju.lk/prayer-times/").decode("utf-8")
+    pattern = rf"https://www\.acju\.lk/wp-content/uploads/(\d{{4}})/[^\"']*{place['id']}[^\"']*\.pdf"
+    table = {}
+    for match in {m.group(0): m for m in re.finditer(pattern, page)}.values():
+        with tempfile.NamedTemporaryFile(suffix=".pdf") as pdf:
+            pdf.write(get(match.group(0)))
+            pdf.flush()
+            text = subprocess.check_output(["pdftotext", "-layout", pdf.name, "-"]).decode("utf-8")
+        table.update(parse_acju(text, int(match.group(1)), place["school"]))
+    return table
+
+
+FETCHERS = {"diyanet": diyanet, "jakim": jakim, "kemenag": kemenag, "muis": muis, "habous": habous,
+            "muftyat": muftyat, "acju": acju}
 
 ALADHAN_KEYS = {"fajr": "Fajr", "sunrise": "Sunrise", "dhuhr": "Dhuhr",
                 "asr": "Asr", "maghrib": "Maghrib", "isha": "Isha"}
