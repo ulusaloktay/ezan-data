@@ -1,6 +1,6 @@
 {
   "official": "Diyanet İşleri Başkanlığı",
-  "checked_at": "2026-10-28",
+  "checked_at": "2026-12-03",
   "country_tune_minutes": {
     "fajr": 0,
     "sunrise": -1,
@@ -39,39 +39,39 @@
     {
       "name": "İstanbul",
       "id": "9541",
-      "from": "2026-10-28",
-      "to": "2027-12-31",
-      "days": 396,
+      "from": "2026-01-01",
+      "to": "2027-01-02",
+      "days": 367,
       "app_minus_official": {
         "fajr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "sunrise": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "dhuhr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "asr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "maghrib": {
           "min": -2,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "isha": {
           "min": -2,
           "max": 1,
-          "median": 0.0
+          "median": 0
         }
       },
       "tune_minutes": {
@@ -112,39 +112,39 @@
     {
       "name": "Ankara",
       "id": "9206",
-      "from": "2026-10-28",
-      "to": "2027-12-31",
-      "days": 396,
+      "from": "2026-01-01",
+      "to": "2027-01-02",
+      "days": 367,
       "app_minus_official": {
         "fajr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "sunrise": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "dhuhr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "asr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "maghrib": {
           "min": -2,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "isha": {
           "min": -2,
           "max": 1,
-          "median": 0.0
+          "median": 0
         }
       },
       "tune_minutes": {
@@ -185,39 +185,39 @@
     {
       "name": "İzmir",
       "id": "9560",
-      "from": "2026-10-28",
-      "to": "2027-12-31",
-      "days": 396,
+      "from": "2026-01-01",
+      "to": "2027-01-02",
+      "days": 367,
       "app_minus_official": {
         "fajr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "sunrise": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "dhuhr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "asr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "maghrib": {
           "min": -2,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "isha": {
           "min": -2,
           "max": 1,
-          "median": 0.0
+          "median": 0
         }
       },
       "tune_minutes": {
@@ -258,39 +258,39 @@
     {
       "name": "Adana",
       "id": "9146",
-      "from": "2026-10-28",
-      "to": "2027-12-31",
-      "days": 396,
+      "from": "2026-01-01",
+      "to": "2027-01-02",
+      "days": 367,
       "app_minus_official": {
         "fajr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "sunrise": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "dhuhr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "asr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "maghrib": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "isha": {
-          "min": -1,
+          "min": -2,
           "max": 1,
-          "median": 0.0
+          "median": 0
         }
       },
       "tune_minutes": {
@@ -299,7 +299,7 @@
         "dhuhr": 1,
         "asr": 1,
         "maghrib": 1,
-        "isha": 1
+        "isha": 2
       },
       "after_tune_min_max": {
         "fajr": [
@@ -324,46 +324,46 @@
         ],
         "isha": [
           0,
-          2
+          3
         ]
       }
     },
     {
       "name": "Edirne",
       "id": "9419",
-      "from": "2026-10-28",
-      "to": "2027-12-31",
-      "days": 396,
+      "from": "2026-01-01",
+      "to": "2027-01-02",
+      "days": 367,
       "app_minus_official": {
         "fajr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "sunrise": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "dhuhr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "asr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "maghrib": {
           "min": -2,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "isha": {
           "min": -2,
           "max": 1,
-          "median": 0.0
+          "median": 0
         }
       },
       "tune_minutes": {
@@ -404,39 +404,39 @@
     {
       "name": "Erzurum",
       "id": "9451",
-      "from": "2026-10-28",
-      "to": "2027-12-31",
-      "days": 396,
+      "from": "2026-01-01",
+      "to": "2027-01-02",
+      "days": 367,
       "app_minus_official": {
         "fajr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "sunrise": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "dhuhr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "asr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "maghrib": {
           "min": -2,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "isha": {
           "min": -2,
           "max": 1,
-          "median": 0.0
+          "median": 0
         }
       },
       "tune_minutes": {
@@ -477,39 +477,39 @@
     {
       "name": "Van",
       "id": "9930",
-      "from": "2026-10-28",
-      "to": "2027-12-31",
-      "days": 396,
+      "from": "2026-01-01",
+      "to": "2027-01-02",
+      "days": 367,
       "app_minus_official": {
         "fajr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "sunrise": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "dhuhr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "asr": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "maghrib": {
           "min": -1,
           "max": 1,
-          "median": 0.0
+          "median": 0
         },
         "isha": {
           "min": -2,
           "max": 1,
-          "median": 0.0
+          "median": 0
         }
       },
       "tune_minutes": {
