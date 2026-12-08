@@ -10,8 +10,11 @@ import json
 import re
 import subprocess
 import tempfile
+import time
+import urllib.error
+import urllib.parse
 import urllib.request
-from datetime import date
+from datetime import date, timedelta
 
 from common import http_json
 
@@ -171,13 +174,96 @@ def acju(place):
         with tempfile.NamedTemporaryFile(suffix=".pdf") as pdf:
             pdf.write(get(match.group(0)))
             pdf.flush()
-            text = subprocess.check_output(["pdftotext", "-layout", pdf.name, "-"]).decode("utf-8")
+            text = subprocess.check_output(["pdftotext", "-q", "-layout", pdf.name, "-"]).decode("utf-8")
         table.update(parse_acju(text, int(match.group(1)), place["school"]))
     return table
 
 
+def day_in_order(values):
+    """The six times as a prayer day, or None when columns were read in the wrong order."""
+    windows = ((180, 420), (270, 480), (660, 810), (840, 1020), (990, 1200), (1080, 1320))
+    if all(low <= v <= high for v, (low, high) in zip(values, windows)):
+        return dict(zip(PRAYERS, values))
+    return None
+
+
+def parse_szgmc(text):
+    """`pdftotext -layout` output of the Sheikh Zayed Grand Mosque Center's Hijri calendar.
+
+    The pages read right to left: isha maghrib asr dhuhr sunrise fajr, then the date.
+    """
+    text = re.sub("[\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", text)
+    table = {}
+    for row in re.finditer(r"(\d{1,2}:\d\d)\s+" * 6 + r"(20\d\d)/(\d\d)/(\d\d)", text):
+        isha, maghrib, asr, dhuhr, sunrise, fajr = (minutes(row[i]) for i in range(1, 7))
+        values = [fajr, sunrise, dhuhr] + [v + 720 if v < 720 else v for v in (asr, maghrib, isha)]
+        day = day_in_order(values)
+        if day:
+            table[date(int(row[7]), int(row[8]), int(row[9]))] = day
+    return table
+
+
+def szgmc(place):
+    """UAE: Abu Dhabi times from the centre's yearly Hijri calendar PDFs. Needs pdftotext."""
+    name = urllib.parse.quote("كتاب التقويم الهجري لعام")
+    table = {}
+    for year in range(1447, 1451):
+        request = urllib.request.Request(f"https://szgmc.gov.ae/Ftp/{name}%20{year}.pdf",
+                                         headers={"User-Agent": "Mozilla/5.0 (ezan-data)"})
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                body = response.read()
+        except urllib.error.HTTPError as error:
+            if error.code != 404:
+                raise
+            continue
+        with tempfile.NamedTemporaryFile(suffix=".pdf") as pdf:
+            pdf.write(body)
+            pdf.flush()
+            text = subprocess.check_output(["pdftotext", "-q", "-layout", pdf.name, "-"]).decode("utf-8")
+        table.update(parse_szgmc(text))
+    return table
+
+
+def parse_mara(page, region):
+    """One region's row of the Omani calendar page for one day (12-hour clock)."""
+    for row in re.findall(r"<tr.*?</tr>", page, re.S):
+        cells = [html.unescape(re.sub(r"<[^>]+>", "", c)).strip()
+                 for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if len(cells) == 7 and cells[0] == region:
+            t = [minutes(c) for c in cells[1:]]
+            return day_in_order(t[:2] + [t[2] + 720 if t[2] < 600 else t[2]] + [v + 720 for v in t[3:]])
+    return None
+
+
+# The Omani page answers one day per request, so the year is sampled.
+MARA_STEP_DAYS = 5
+_mara_pages = {}
+
+
+def mara(place):
+    """Ministry of Endowments and Religious Affairs of Oman: the coming year, sampled.
+
+    place["id"] is the region's Arabic name as the page prints it.
+    """
+    table = {}
+    for offset in range(0, 366, MARA_STEP_DAYS):
+        day = date.today() + timedelta(days=offset)
+        if day not in _mara_pages:
+            form = urllib.parse.urlencode({"year": day.year, "month": day.month, "day": day.day}).encode()
+            request = urllib.request.Request("https://www.mara.gov.om/arabic/calendar_page3.asp", form,
+                                             {"User-Agent": "Mozilla/5.0 (ezan-data)"})
+            with urllib.request.urlopen(request, timeout=60) as response:
+                _mara_pages[day] = response.read().decode("utf-8", "replace")
+            time.sleep(0.3)
+        values = parse_mara(_mara_pages[day], place["id"])
+        if values:
+            table[day] = values
+    return table
+
+
 FETCHERS = {"diyanet": diyanet, "jakim": jakim, "kemenag": kemenag, "muis": muis, "habous": habous,
-            "muftyat": muftyat, "acju": acju}
+            "muftyat": muftyat, "acju": acju, "szgmc": szgmc, "mara": mara}
 
 ALADHAN_KEYS = {"fajr": "Fajr", "sunrise": "Sunrise", "dhuhr": "Dhuhr",
                 "asr": "Asr", "maghrib": "Maghrib", "isha": "Isha"}

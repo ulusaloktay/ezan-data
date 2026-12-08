@@ -1,0 +1,186 @@
+{
+  "official": "Ministry of Endowments and Religious Affairs, Oman",
+  "checked_at": "2026-12-08",
+  "country_tune_minutes": {
+    "fajr": 5,
+    "sunrise": -2,
+    "dhuhr": 6,
+    "asr": 7,
+    "maghrib": 6,
+    "isha": 0
+  },
+  "country_after_tune_min_max": {
+    "fajr": [
+      -4,
+      0
+    ],
+    "sunrise": [
+      -3,
+      0
+    ],
+    "dhuhr": [
+      0,
+      3
+    ],
+    "asr": [
+      0,
+      4
+    ],
+    "maghrib": [
+      0,
+      3
+    ],
+    "isha": [
+      2,
+      17
+    ]
+  },
+  "places": [
+    {
+      "name": "Muscat",
+      "id": "مسقط",
+      "from": "2026-12-08",
+      "to": "2027-12-08",
+      "days": 74,
+      "app_minus_official": {
+        "fajr": {
+          "min": -9,
+          "max": -6,
+          "median": -7.0
+        },
+        "sunrise": {
+          "min": -1,
+          "max": 0,
+          "median": 0.0
+        },
+        "dhuhr": {
+          "min": -6,
+          "max": -5,
+          "median": -5.0
+        },
+        "asr": {
+          "min": -7,
+          "max": -4,
+          "median": -5.0
+        },
+        "maghrib": {
+          "min": -6,
+          "max": -5,
+          "median": -5.0
+        },
+        "isha": {
+          "min": 2,
+          "max": 15,
+          "median": 11.0
+        }
+      },
+      "tune_minutes": {
+        "fajr": 6,
+        "sunrise": 0,
+        "dhuhr": 6,
+        "asr": 7,
+        "maghrib": 6,
+        "isha": 0
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -3,
+          0
+        ],
+        "sunrise": [
+          -1,
+          0
+        ],
+        "dhuhr": [
+          0,
+          1
+        ],
+        "asr": [
+          0,
+          3
+        ],
+        "maghrib": [
+          0,
+          1
+        ],
+        "isha": [
+          2,
+          15
+        ]
+      }
+    },
+    {
+      "name": "Nizwa",
+      "id": "نزوى",
+      "from": "2026-12-08",
+      "to": "2027-12-08",
+      "days": 74,
+      "app_minus_official": {
+        "fajr": {
+          "min": -8,
+          "max": -5,
+          "median": -6.0
+        },
+        "sunrise": {
+          "min": 0,
+          "max": 2,
+          "median": 1.0
+        },
+        "dhuhr": {
+          "min": -5,
+          "max": -3,
+          "median": -4.0
+        },
+        "asr": {
+          "min": -6,
+          "max": -3,
+          "median": -4.0
+        },
+        "maghrib": {
+          "min": -5,
+          "max": -3,
+          "median": -4.0
+        },
+        "isha": {
+          "min": 4,
+          "max": 17,
+          "median": 13.0
+        }
+      },
+      "tune_minutes": {
+        "fajr": 5,
+        "sunrise": -2,
+        "dhuhr": 5,
+        "asr": 6,
+        "maghrib": 5,
+        "isha": 0
+      },
+      "after_tune_min_max": {
+        "fajr": [
+          -3,
+          0
+        ],
+        "sunrise": [
+          -2,
+          0
+        ],
+        "dhuhr": [
+          0,
+          2
+        ],
+        "asr": [
+          0,
+          3
+        ],
+        "maghrib": [
+          0,
+          2
+        ],
+        "isha": [
+          4,
+          17
+        ]
+      }
+    }
+  ]
+}

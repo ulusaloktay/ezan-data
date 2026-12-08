@@ -20,7 +20,12 @@ jobs:
           python-version: "3.12"
       - name: pdftotext (Sri Lanka tables are PDFs)
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      # A country with a problem keeps its published values; the rest still get
+      # their pull request, and the last step fails the run so it is noticed.
       - name: Compare with official tables
+        id: compare
+        continue-on-error: true
+        shell: bash
         run: python3 -I scripts/prayer_check.py 2>&1 | tee /tmp/check.txt
       - name: Safety rules
         run: |
@@ -51,3 +56,8 @@ jobs:
           gh pr create --base main --head "$branch" \
             --title "Prayer time tunes $(date -u +%Y-%m)" --body-file /tmp/body.md \
             || echo "A pull request for $branch already exists; branch updated."
+      - name: Report countries that need a look
+        if: steps.compare.outcome == 'failure'
+        run: |
+          grep -E "PROBLEM|Error" /tmp/check.txt || tail -30 /tmp/check.txt
+          exit 1

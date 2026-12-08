@@ -432,6 +432,50 @@
           "lng": 6.8937
         }
       ]
+    },
+    "AE": {
+      "official": "Sheikh Zayed Grand Mosque Center (Abu Dhabi)",
+      "source": "szgmc",
+      "method": 8,
+      "school": 0,
+      "latitude_adjustment": 3,
+      "places": [
+        {
+          "name": "Abu Dhabi",
+          "id": "abudhabi",
+          "lat": 24.4539,
+          "lng": 54.3773
+        }
+      ],
+      "fajr_never_late": true,
+      "keep_calculated": [
+        "isha"
+      ]
+    },
+    "OM": {
+      "official": "Ministry of Endowments and Religious Affairs, Oman",
+      "source": "mara",
+      "method": 8,
+      "school": 0,
+      "latitude_adjustment": 3,
+      "places": [
+        {
+          "name": "Muscat",
+          "id": "مسقط",
+          "lat": 23.588,
+          "lng": 58.3829
+        },
+        {
+          "name": "Nizwa",
+          "id": "نزوى",
+          "lat": 22.9333,
+          "lng": 57.5333
+        }
+      ],
+      "fajr_never_late": true,
+      "keep_calculated": [
+        "isha"
+      ]
     }
   }
 }

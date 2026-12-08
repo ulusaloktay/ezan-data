@@ -11,6 +11,9 @@ The tune is the number of minutes the app adds to each prayer:
 - dhuhr, asr, maghrib, isha: never earlier than official -> tune = -min(diff)
   (praying or breaking the fast before the official time is the worse error)
 
+Prayers listed in a country's "keep_calculated" are left untuned: their official
+rule differs by season in a way minutes cannot express.
+
 Each reference place gets its own tune ("regions": the app uses the nearest
 one within radius_km). The country-wide tune, used farther away, takes the
 worst case over all places, so it is on the safe side everywhere we measured.
@@ -64,8 +67,8 @@ def tune_for(prayer, diffs, fajr_never_late=False):
     return -low
 
 
-def tune_and_residual(diffs, where, problems, fajr_never_late=False):
-    minutes = {p: tune_for(p, diffs[p], fajr_never_late) for p in PRAYERS}
+def tune_and_residual(diffs, where, problems, fajr_never_late=False, keep=()):
+    minutes = {p: 0 if p in keep else tune_for(p, diffs[p], fajr_never_late) for p in PRAYERS}
     residual = {p: [min(diffs[p]) + minutes[p], max(diffs[p]) + minutes[p]] for p in PRAYERS}
     for prayer, value in minutes.items():
         if abs(value) > MAX_TUNE:
@@ -93,7 +96,8 @@ def measure(country):
             outliers = [(d.isoformat(), v) for d, v in zip(days, values) if abs(v - median) > OUTLIER]
             # With fajr_never_late the tune follows the latest day, so days where the app
             # is far earlier (high-latitude summers) cannot make anything late.
-            if outliers and not (prayer == "fajr" and country.get("fajr_never_late")):
+            if outliers and prayer not in country.get("keep_calculated", ()) \
+                    and not (prayer == "fajr" and country.get("fajr_never_late")):
                 raise SystemExit(f"{place['name']} {prayer}: suspicious days {outliers[:5]}; check the official table")
             diffs[prayer].extend(values)
             place_diffs[prayer] = values
@@ -152,6 +156,49 @@ def adapt(code, country, problems):
     return entry, report
 
 
+def fixed_tune(code, country, problems):
+    """Entry and report for a country a fixed minute tune describes."""
+    diffs, places = measure(country)
+    never_late = country.get("fajr_never_late", False)
+    keep = country.get("keep_calculated", ())
+    minutes, residual = tune_and_residual(diffs, code, problems, never_late, keep)
+    regions = []
+    for entry in places:
+        place = entry["place"]
+        region_minutes, region_residual = tune_and_residual(
+            entry["diffs"], place["name"], problems, never_late, keep)
+        for prayer, (low, high) in region_residual.items():
+            if prayer in keep or (never_late and prayer == "fajr"):
+                continue
+            if high - low > MAX_RESIDUAL_SPREAD:
+                problems.append(f"{code}/{place['name']} {prayer}: still {low:+d}..{high:+d} min after "
+                                "tuning; a constant tune is not enough here")
+        regions.append({"name": place["name"], "lat": place["lat"], "lng": place["lng"],
+                        "radius_km": REGION_RADIUS_KM, "minutes": region_minutes})
+        entry["report"]["tune_minutes"] = region_minutes
+        entry["report"]["after_tune_min_max"] = region_residual
+    result = {
+        "official": country["official"],
+        "method": country["method"],
+        "school": country["school"],
+        "latitude_adjustment": country["latitude_adjustment"],
+        "minutes": minutes,
+        "regions": regions,
+    }
+    report = {
+        "official": country["official"],
+        "checked_at": date.today().isoformat(),
+        "country_tune_minutes": minutes,
+        "country_after_tune_min_max": residual,
+        "places": [entry["report"] for entry in places],
+    }
+    print(f"{code}: country tune {minutes}")
+    print(f"    after tune, worst place (app - official): {residual}")
+    for region in regions:
+        print(f"    {region['name']}: {region['minutes']}")
+    return result, report
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--country", help="Only this country code")
@@ -167,58 +214,25 @@ def main():
     for code, country in registry.items():
         if args.country and code != args.country:
             continue
-        if country.get("night_rule"):
-            adapted[code], report = adapt(code, country, problems)
-            REPORTS.mkdir(parents=True, exist_ok=True)
-            save_json(REPORTS / f"{code}.json", report)
+        found = []
+        try:
+            night = country.get("night_rule")
+            entry, report = (adapt if night else fixed_tune)(code, country, found)
+        except (Exception, SystemExit) as error:
+            found.append(f"{code}: {error}")
+        if found:
+            # This country keeps what is published; the others still update.
+            problems.extend(found)
             continue
-        diffs, places = measure(country)
-        never_late = country.get("fajr_never_late", False)
-        minutes, residual = tune_and_residual(diffs, code, problems, never_late)
-        regions = []
-        for entry in places:
-            place = entry["place"]
-            region_minutes, region_residual = tune_and_residual(entry["diffs"], place["name"], problems, never_late)
-            for prayer, (low, high) in region_residual.items():
-                if never_late and prayer == "fajr":
-                    continue
-                if high - low > MAX_RESIDUAL_SPREAD:
-                    problems.append(f"{code}/{place['name']} {prayer}: still {low:+d}..{high:+d} min after "
-                                    "tuning; a constant tune is not enough here")
-            regions.append({"name": place["name"], "lat": place["lat"], "lng": place["lng"],
-                            "radius_km": REGION_RADIUS_KM, "minutes": region_minutes})
-            entry["report"]["tune_minutes"] = region_minutes
-            entry["report"]["after_tune_min_max"] = region_residual
-        tunes["countries"][code] = {
-            "official": country["official"],
-            "method": country["method"],
-            "school": country["school"],
-            "latitude_adjustment": country["latitude_adjustment"],
-            "minutes": minutes,
-            "regions": regions,
-        }
+        (adapted if night else tunes["countries"])[code] = entry
         REPORTS.mkdir(parents=True, exist_ok=True)
-        save_json(REPORTS / f"{code}.json", {
-            "official": country["official"],
-            "checked_at": date.today().isoformat(),
-            "country_tune_minutes": minutes,
-            "country_after_tune_min_max": residual,
-            "places": [entry["report"] for entry in places],
-        })
-        print(f"{code}: country tune {minutes}")
-        print(f"    after tune, worst place (app - official): {residual}")
-        for region in regions:
-            print(f"    {region['name']}: {region['minutes']}")
-
-    if problems:
-        for line in problems:
-            print("PROBLEM:", line)
-        sys.exit(1)
+        save_json(REPORTS / f"{code}.json", report)
 
     changed = tunes["countries"] != before or adapted != adapted_before
     if changed:
         major, minor, patch = (int(p) for p in tunes["_version"].split("."))
-        tunes["_version"] = f"{major}.{minor}.{patch + 1}" if before else tunes["_version"]
+        if before or adapted_before:
+            tunes["_version"] = f"{major}.{minor}.{patch + 1}"
         tunes["_lastUpdate"] = date.today().isoformat()
     tunes["_comment"] = (
         "Minutes the app adds to Aladhan's times, per country, only when the user's method/school/"
@@ -231,6 +245,10 @@ def main():
     save_json(TUNE, {k: tunes[k] for k in ("_comment", "_version", "_lastUpdate", "countries", "adapted")
                      if k in tunes})
     print("prayer_tune.json", "updated to v" + tunes["_version"] if changed else "unchanged")
+    if problems:
+        for line in problems:
+            print("PROBLEM:", line)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
