@@ -1,6 +1,6 @@
 {
   "official": "Spiritual Administration of Muslims of Kazakhstan",
-  "checked_at": "2026-12-08",
+  "checked_at": "2027-01-02",
   "country_tune_minutes": {
     "fajr": 5,
     "sunrise": -5,
@@ -39,8 +39,8 @@
     {
       "name": "Almaty",
       "id": "Almaty",
-      "from": "2026-01-01",
-      "to": "2026-12-31",
+      "from": "2027-01-01",
+      "to": "2027-12-31",
       "days": 365,
       "app_minus_official": {
         "fajr": {
@@ -112,12 +112,12 @@
     {
       "name": "Astana",
       "id": "Astana",
-      "from": "2026-01-01",
-      "to": "2026-12-31",
+      "from": "2027-01-01",
+      "to": "2027-12-31",
       "days": 365,
       "app_minus_official": {
         "fajr": {
-          "min": -13,
+          "min": -12,
           "max": -6,
           "median": -7
         },
@@ -133,7 +133,7 @@
         },
         "asr": {
           "min": -7,
-          "max": -4,
+          "max": -3,
           "median": -5
         },
         "maghrib": {
@@ -157,7 +157,7 @@
       },
       "after_tune_min_max": {
         "fajr": [
-          -7,
+          -6,
           0
         ],
         "sunrise": [
@@ -170,7 +170,7 @@
         ],
         "asr": [
           0,
-          3
+          4
         ],
         "maghrib": [
           0,
@@ -185,8 +185,8 @@
     {
       "name": "Shymkent",
       "id": "Shymkent",
-      "from": "2026-01-01",
-      "to": "2026-12-31",
+      "from": "2027-01-01",
+      "to": "2027-12-31",
       "days": 365,
       "app_minus_official": {
         "fajr": {
@@ -258,12 +258,12 @@
     {
       "name": "Aktau",
       "id": "Aktau",
-      "from": "2026-01-01",
-      "to": "2026-12-31",
+      "from": "2027-01-01",
+      "to": "2027-12-31",
       "days": 365,
       "app_minus_official": {
         "fajr": {
-          "min": -10,
+          "min": -11,
           "max": -5,
           "median": -6
         },
@@ -303,7 +303,7 @@
       },
       "after_tune_min_max": {
         "fajr": [
-          -5,
+          -6,
           0
         ],
         "sunrise": [
@@ -331,8 +331,8 @@
     {
       "name": "Oral",
       "id": "Oral",
-      "from": "2026-01-01",
-      "to": "2026-12-31",
+      "from": "2027-01-01",
+      "to": "2027-12-31",
       "days": 365,
       "app_minus_official": {
         "fajr": {
@@ -404,8 +404,8 @@
     {
       "name": "Oskemen",
       "id": "Oskemen",
-      "from": "2026-01-01",
-      "to": "2026-12-31",
+      "from": "2027-01-01",
+      "to": "2027-12-31",
       "days": 365,
       "app_minus_official": {
         "fajr": {
